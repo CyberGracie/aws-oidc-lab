@@ -1,0 +1,25 @@
+name: Keyless AWS Deploy
+
+on:
+  push
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  AWSLogin:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::367213325880:role/Oligeks-GitHub-Deployer
+          aws-region: us-east-1
+
+      - name: Test AWS Access
+        run: aws s3 ls
