@@ -1,7 +1,7 @@
 name: Keyless AWS Deploy
 
 on:
-  push
+  push:
 
 permissions:
   id-token: write
@@ -20,6 +20,9 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::367213325880:role/Oligeks-GitHub-Deployer
           aws-region: us-east-1
+
+      - name: Verify AWS Identity (CRITICAL)
+        run: aws sts get-caller-identity
 
       - name: Test AWS Access
         run: aws s3 ls
